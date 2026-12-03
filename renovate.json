@@ -3,9 +3,10 @@
   "description": [
     "The portfolio's shared configuration, extended by name. It replaces three rules that were written here: `sborka conventions`, `kotlin toolchain` and `kotlinx`. The preset's sborka rule is the same rule with one addition — it names `io.github.youndie.sborka` as well as `ru.workinprogress.sborka`, because the plugin ids are moving and a rule naming one of them stops matching on the day this repository migrates, which would bring back exactly the quiet split the rule exists to prevent.",
     "The Monday batch moves from 9am to 6am with the rest of the portfolio; nothing depended on the hour.",
-    "sborka's `automerge-harness` is extended second, so `github-actions` and `gradle-wrapper` updates merge themselves on green. Its precondition holds, re-checked 2026-11-25: `check.yaml` runs the docs gate and `stand` (`make stand`) on every `pull_request`, and the one workflow no pull request runs, `publish-snapshot.yaml`, runs on every push to `main` — a harness bump that broke it shows up red on the merge itself."
+    "sborka's `automerge-harness` is extended second, so `github-actions` and `gradle-wrapper` updates merge themselves on green. Its precondition holds, re-checked 2026-11-25: `check.yaml` runs the docs gate and `stand` (`make stand`) on every `pull_request`, and the one workflow no pull request runs, `publish-snapshot.yaml`, runs on every push to `main` — a harness bump that broke it shows up red on the merge itself.",
+    "sborka's `automerge-own` is extended third (2026-12-03), so non-major bumps of the portfolio's own artefacts (`io.github.youndie.*`) merge themselves on green, the way the harness does. Both of its preconditions were checked on `main` that day: a pull request runs the build, and a merge to `main` deploys nothing by itself. A rule below the extends that names one of these artefacts still wins."
   ],
-  "extends": ["github>youndie/sborka", "github>youndie/sborka:automerge-harness"],
+  "extends": ["github>youndie/sborka", "github>youndie/sborka:automerge-harness", "github>youndie/sborka:automerge-own"],
   "packageRules": [
     {
       "description": "Exposed core and jdbc go in as a single version.",
