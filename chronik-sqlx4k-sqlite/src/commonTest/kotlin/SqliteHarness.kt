@@ -62,5 +62,5 @@ object SqliteHarness {
 
 /** Apply the schema this module states, the way an application's own migration would. */
 suspend fun Driver.createTimers(table: String = DEFAULT_TABLE) {
-    chronikTimersSchema(table).forEach { execute(it).getOrThrow() }
+    chronikTimersSchema(table).forEach { val _ = execute(it).getOrThrow() }
 }

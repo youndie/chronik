@@ -51,7 +51,7 @@ class SqliteConformanceTest {
             }
 
             override suspend fun reset() {
-                db.execute("DELETE FROM $DEFAULT_TABLE;").getOrThrow()
+                val _ = db.execute("DELETE FROM $DEFAULT_TABLE;").getOrThrow()
             }
         }
 

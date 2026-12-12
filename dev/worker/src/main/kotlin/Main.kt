@@ -1,5 +1,13 @@
 package io.github.youndie.chronik.dev
 
+import io.github.youndie.chronik.Chronik
+import io.github.youndie.chronik.ChronikClock
+import io.github.youndie.chronik.EpochSeconds
+import io.github.youndie.chronik.TimerSink
+import io.github.youndie.chronik.TimerWorker
+import io.github.youndie.chronik.postgres.ExposedTimerStore
+import io.github.youndie.chronik.postgres.TimersTable
+import io.github.youndie.chronik.postgres.asTimerTransaction
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -9,14 +17,6 @@ import org.jetbrains.exposed.v1.jdbc.Database
 import org.jetbrains.exposed.v1.jdbc.SchemaUtils
 import org.jetbrains.exposed.v1.jdbc.insert
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
-import io.github.youndie.chronik.Chronik
-import io.github.youndie.chronik.ChronikClock
-import io.github.youndie.chronik.EpochSeconds
-import io.github.youndie.chronik.TimerSink
-import io.github.youndie.chronik.TimerWorker
-import io.github.youndie.chronik.postgres.ExposedTimerStore
-import io.github.youndie.chronik.postgres.TimersTable
-import io.github.youndie.chronik.postgres.asTimerTransaction
 
 /**
  * Append-only, and that is the whole measuring instrument.
