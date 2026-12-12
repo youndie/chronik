@@ -2,11 +2,6 @@ package io.github.youndie.chronik.benchmark
 
 import com.zaxxer.hikari.HikariConfig
 import com.zaxxer.hikari.HikariDataSource
-import kotlinx.coroutines.runBlocking
-import org.jetbrains.exposed.v1.jdbc.Database
-import org.jetbrains.exposed.v1.jdbc.SchemaUtils
-import org.jetbrains.exposed.v1.jdbc.batchInsert
-import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 import io.github.youndie.chronik.ChronikClock
 import io.github.youndie.chronik.EpochSeconds
 import io.github.youndie.chronik.TimerSink
@@ -14,6 +9,11 @@ import io.github.youndie.chronik.TimerState
 import io.github.youndie.chronik.TimerWorker
 import io.github.youndie.chronik.postgres.ExposedTimerStore
 import io.github.youndie.chronik.postgres.TimersTable
+import kotlinx.coroutines.runBlocking
+import org.jetbrains.exposed.v1.jdbc.Database
+import org.jetbrains.exposed.v1.jdbc.SchemaUtils
+import org.jetbrains.exposed.v1.jdbc.batchInsert
+import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 import kotlin.system.measureNanoTime
 
 /**
@@ -88,7 +88,11 @@ private fun claimScan() {
         // reason to do anything.
         println(
             "  %-10d  %6.2f / %6.2f      %6.2f / %6.2f      %.1fx".format(
-                size, withIndex.median, withIndex.p95, without.median, without.p95,
+                size,
+                withIndex.median,
+                withIndex.p95,
+                without.median,
+                without.p95,
                 without.median / withIndex.median.coerceAtLeast(0.001),
             ),
         )
@@ -231,8 +235,14 @@ private fun lateness() {
     println("  timers  batch  fired  elapsed s  rate/s   p50  p95  max")
     println(
         "  %-6d  %-5d  %-5d  %-9.2f  %-7.0f  %-3d  %-3d  %d".format(
-            count, batch, lateness.size, elapsed, rate,
-            lateness[lateness.size / 2], lateness[(lateness.size * 95) / 100], lateness.last(),
+            count,
+            batch,
+            lateness.size,
+            elapsed,
+            rate,
+            lateness[lateness.size / 2],
+            lateness[(lateness.size * 95) / 100],
+            lateness.last(),
         ),
     )
     println()

@@ -3,7 +3,6 @@ plugins {
     application
 }
 
-
 dependencies {
     implementation(project(":chronik-core"))
     implementation(project(":chronik-postgres"))
