@@ -38,9 +38,11 @@
 
 <!-- BEGIN INDEX -->
 
-## Open (0)
+## Open (1)
 
-No open tasks.
+| Task | | Priority | Size | Blocked by |
+|---|---|---|---|---|
+| [B-19](docs/backlog/B-19-mutation-survivors.md) `[ ]` | Выжившие первого прогона kaputt по ядру и хранилищу на SQLite | P3 | S | - |
 
 ## Closed (18)
 
